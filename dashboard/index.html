@@ -15,7 +15,7 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand"><div class="brand-mark">Z</div><div><strong>ZARA AI</strong><span>Sales Command Center</span></div></div>
-      <div class="workspace"><span class="status-dot"></span><div><b>Fatima Arts</b><small>Live workspace</small></div><button aria-label="Workspace menu">•••</button></div>
+      <div class="workspace"><span class="status-dot"></span><div><b>Fatima Arts</b><small>Business workspace</small></div><button aria-label="Workspace menu">•••</button></div>
       <nav>
         <a class="active" data-section="dashboard"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></a>
         <a data-section="leads"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.2 2.7-5 6-5s6 1.8 6 5M17 5.5a3 3 0 0 1 0 5.8M18 15c2 .5 3 2 3 5"/></svg><span>Customers</span><em id="leadBadge">0</em></a>
@@ -32,7 +32,7 @@
     <main class="main">
       <header class="topbar">
         <div class="top-left"><button class="mobile-menu" id="menuToggle">☰</button><div><p class="eyebrow">SALES COMMAND CENTER</p><h1 id="pageTitle">Overview</h1></div></div>
-        <div class="top-actions"><div class="live-status"><span class="status-dot"></span><span id="connectionText">Live system</span></div><button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh dashboard">↻</button><div class="profile">M<span>Owner</span></div></div>
+        <div class="top-actions"><div class="live-status"><span class="integration-indicator"></span><span id="connectionText">Integration status unverified</span></div><button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh dashboard">↻</button><div class="profile">M<span>Owner</span></div></div>
       </header>
 
       <section class="page active" id="sec-dashboard">
@@ -45,7 +45,7 @@
         </div>
         <div class="grid-main">
           <article class="panel large"><div class="panel-head"><div><p class="eyebrow">PERFORMANCE</p><h3>Sales activity</h3><p>Revenue movement from saved orders</p></div><select id="rangeSelect"><option>All available</option></select></div><div class="chart" id="orderChart"><div class="chart-empty">Waiting for live order activity…</div></div></article>
-          <article class="panel ai-panel"><div class="panel-head"><div><p class="eyebrow">AI CONTROL</p><h3>Zara AI</h3><p>Autonomous sales status</p></div><span class="green-dot"></span></div><div class="ai-hero"><div class="ai-ring">Z</div><div><b>Sales agent online</b><small>Listening on WhatsApp</small></div></div><div class="control-list"><div><span>WhatsApp</span><b id="waState">Connected</b></div><div><span>AI replies</span><b>Active</b></div><div><span>Voice notes</span><b>Supported</b></div><div><span>Languages</span><b>Urdu · Roman Urdu · English</b></div><div><span>Order sync</span><b id="syncState">Monitoring</b></div></div><div class="confidence"><div><span>Autonomous mode</span><b>92%</b></div><div class="bar"><i></i></div></div></article>
+          <article class="panel ai-panel"><div class="panel-head"><div><p class="eyebrow">AI CONTROL</p><h3>Zara AI</h3><p>Autonomous sales status</p></div><span class="green-dot"></span></div><div class="ai-hero"><div class="ai-ring">Z</div><div><b>Agent status unavailable</b><small>Global agent status is not exposed by the current API</small></div></div><div class="control-list"><div><span>WhatsApp</span><b id="waState">Not verified</b></div><div><span>AI replies</span><b>Not verified</b></div><div><span>Voice notes</span><b>Supported</b></div><div><span>Languages</span><b>Urdu · Roman Urdu · English</b></div><div><span>Order sync</span><b id="syncState">Monitoring</b></div></div></article>
         </div>
         <div class="grid-main lower"><article class="panel"><div class="panel-head"><div><p class="eyebrow">LATEST</p><h3>Recent orders</h3><p>Live order ledger</p></div><button class="ghost" data-section-jump="orders">View all <b>→</b></button></div><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Total</th><th>Status</th></tr></thead><tbody id="recentOrders"><tr><td colspan="5" class="empty">Loading live orders…</td></tr></tbody></table></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">PIPELINE</p><h3>Sales funnel</h3><p>Live customer journey</p></div></div><div class="funnel"><div><span>New conversations</span><b>Live inbox</b></div><div><span>Qualified leads</span><b>AI detected</b></div><div><span>Orders</span><b id="funnelOrders">—</b></div><div><span>Revenue</span><b id="funnelRevenue">—</b></div></div></article></div>
       </section>
