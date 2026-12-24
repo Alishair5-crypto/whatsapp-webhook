@@ -41,7 +41,7 @@ function installAgentStatus(){
 function needsYou(){
  const hero=document.querySelector('#sec-dashboard .hero-row');if(!hero||$('needsYouPanel'))return;
  const p=document.createElement('article');p.id='needsYouPanel';p.className='needs-you-panel';
- p.innerHTML='<h3>Needs You</h3><p>Action feed is not exposed by the current dashboard API. Human handoff, payment-pending and low-credit states cannot be verified here, so no items are fabricated.</p>';
+ p.innerHTML='<h3>Needs You</h3><div class="needs-you-list"><p><b>Human handoff</b><span>Not exposed by dashboard API</span></p><p><b>Payment pending</b><span>Not exposed by dashboard API</span></p><p><b>Low credits</b><span>Credits endpoint unavailable</span></p><p><b>WhatsApp disconnected</b><span>Connection health endpoint unavailable</span></p></div>';
  hero.insertAdjacentElement('afterend',p);
 }
 function labelTableCells(){
@@ -101,7 +101,15 @@ async function loadSource(){
   const r=await fetch('/api/dashboard-live?scope=summary',{headers:{Accept:'application/json'}});
   const d=await r.json();if(!r.ok||!d.ok||!d.available)throw Error(d.error||'Live dashboard data unavailable');
   snapshot=d;chartAndFunnel(d);
- }catch(e){const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity unavailable. Retry dashboard refresh to reconnect.</div>';const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Funnel data unavailable.</div>'}
+  const today=new Date();today.setHours(0,0,0,0);
+  const todayOrders=(Array.isArray(d.orders)?d.orders:[]).filter(o=>{const date=new Date(o.date);return !Number.isNaN(date.getTime())&&date>=today});
+  if($('statOrders'))$('statOrders').textContent=String(todayOrders.length);
+  if($('statHotLeads'))$('statHotLeads').textContent='—';
+  if($('statAiChats'))$('statAiChats').textContent='—';
+  if($('statCredits'))$('statCredits').textContent='—';
+  const hints={statHotLeads:'Lead qualification is not exposed by API',statAiChats:'Daily AI chat totals are not exposed by API',statCredits:'Credit balance is not exposed by API'};
+  Object.entries(hints).forEach(([id,value])=>{const el=$(id)?.parentElement?.querySelector('small');if(el)el.textContent=value});
+ }catch(e){const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity unavailable. <button type="button" id="retryDashboardData" class="ghost">Retry</button></div>';const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Funnel data unavailable.</div>';const retry=$('retryDashboardData');if(retry)retry.addEventListener('click',loadSource);}
 }
 function patchCatalog(){
  const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages()});
