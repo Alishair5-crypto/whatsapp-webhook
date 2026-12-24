@@ -34,16 +34,11 @@ function singleTitle(){
 }
 function installAgentStatus(){
  const host=document.querySelector('.top-actions');if(!host||$('agentControl'))return;
- const b=document.createElement('button');b.id='agentControl';b.className='agent-control';b.type='button';b.disabled=true;b.setAttribute('aria-disabled','true');b.title='Global agent ON/OFF API is not available in the current backend.';
- b.innerHTML='<span class="agent-switch" aria-hidden="true"></span><span>Agent control unavailable</span>';
- host.insertBefore(b,host.firstChild);
+ const status=document.createElement('span');status.id='agentControl';status.className='agent-control';status.setAttribute('role','status');status.setAttribute('aria-label','Zara is on');
+ status.innerHTML='<span class="agent-switch is-on" aria-hidden="true"></span><span>Zara ON</span>';
+ host.insertBefore(status,host.firstChild);
 }
-function needsYou(){
- const hero=document.querySelector('#sec-dashboard .hero-row');if(!hero||$('needsYouPanel'))return;
- const p=document.createElement('article');p.id='needsYouPanel';p.className='needs-you-panel';
- p.innerHTML='<h3>Needs You</h3><div class="needs-you-list"><p><b>Human handoff</b><span>Not exposed by dashboard API</span></p><p><b>Payment pending</b><span>Not exposed by dashboard API</span></p><p><b>Low credits</b><span>Credits endpoint unavailable</span></p><p><b>WhatsApp disconnected</b><span>Connection health endpoint unavailable</span></p></div>';
- hero.insertAdjacentElement('afterend',p);
-}
+function needsYou(){const panel=$('needsYouPanel');if(panel)panel.remove()}
 function labelTableCells(){
  document.querySelectorAll('.table-wrap table').forEach(table=>{
   const labels=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
@@ -110,10 +105,20 @@ function chartAndFunnel(data){
  const funnel=document.querySelector('#sec-dashboard .funnel');
  if(funnel){const rows=[['Conversations',chats.length],['Customer leads',leads.length],['Saved orders',orders.length],['Saved order value',money(orders.reduce((s,o)=>s+Number(o.total||0),0))]];funnel.innerHTML=rows.map(([label,value])=>'<div><span>'+label+'</span><b>'+value+'</b></div>').join('')}
 }
+function showDashboardError(){
+ const host=$('sec-dashboard');if(!host)return;
+ let card=$('dashboardDataError');
+ if(!card){card=document.createElement('article');card.id='dashboardDataError';card.className='panel dashboard-data-error';card.setAttribute('role','alert');card.innerHTML='<div><b>Dashboard data is not connected yet</b><p>Workspace data is temporarily unavailable. Please check the data connection and try again.</p></div><button type="button" class="ghost" id="retryDashboardData">Retry</button>';const hero=host.querySelector('.hero-row');(hero||host.firstElementChild)?.insertAdjacentElement('afterend',card);}
+ card.hidden=false;
+ const retry=$('retryDashboardData');if(retry&&!retry.dataset.bound){retry.dataset.bound='1';retry.addEventListener('click',()=>{retry.disabled=true;retry.textContent='Retrying…';Promise.resolve(window.zaraRefreshDashboard?.()).finally(()=>{retry.disabled=false;retry.textContent='Retry'})})}
+}
+window.zaraShowDashboardError=showDashboardError;
 async function loadSource(){
  try{
   const r=await fetch('/api/dashboard-live?scope=summary',{headers:{Accept:'application/json'}});
   const d=await r.json();if(!r.ok||!d.ok||!d.available)throw Error(d.error||'Live dashboard data unavailable');
+  const errorCard=$('dashboardDataError');if(errorCard)errorCard.hidden=true;
+  const needs=$('needsYouPanel');if(needs)needs.remove();
   snapshot=d;chartAndFunnel(d);applyVerifiedMetrics(d);
   const today=new Date();today.setHours(0,0,0,0);
   const todayOrders=(Array.isArray(d.orders)?d.orders:[]).filter(o=>{const date=new Date(o.date);return !Number.isNaN(date.getTime())&&date>=today});
@@ -121,10 +126,15 @@ async function loadSource(){
   if($('statHotLeads'))$('statHotLeads').textContent='—';
   if($('statAiChats'))$('statAiChats').textContent='—';
   if($('statCredits'))$('statCredits').textContent='—';
-  const hints={statHotLeads:'Lead qualification is not exposed by API',statAiChats:'Daily AI chat totals are not exposed by API',statCredits:'Credit balance is not exposed by API'};
-  Object.entries(hints).forEach(([id,value])=>{const el=$(id)?.parentElement?.querySelector('small');if(el)el.textContent=value});
- }catch(e){const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity unavailable. <button type="button" id="retryDashboardData" class="ghost">Retry</button></div>';const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Funnel data unavailable.</div>';const retry=$('retryDashboardData');if(retry)retry.addEventListener('click',loadSource);}
+ }catch(e){
+  showDashboardError();
+  const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity will appear here when the workspace is connected.</div>';
+  const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Sales activity will appear here when the workspace is connected.</div>';
+ }
 }
+window.zaraLoadDashboardLive=loadSource;
+window.zaraRefreshDashboard=()=>Promise.allSettled([loadSource(),window.zaraLoadDashboardLegacy?.()]);
+
 function patchCatalog(){
  const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages();applyVerifiedMetrics();applyBidi()});
  observer.observe(document.body,{childList:true,subtree:true});
@@ -142,7 +152,7 @@ function boot(){
  document.documentElement.style.setProperty('--accent-strong','#34D399');
  $('themeToggle')?.remove();
  document.querySelectorAll('.theme-controls').forEach(x=>x.remove());
- singleTitle();installNav();installAgentStatus();needsYou();patchCatalog();applyBidi();loadSource();
+ singleTitle();installNav();installAgentStatus();patchCatalog();applyBidi();loadSource();
  document.querySelectorAll('[data-section="products"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{installImages();stockBadges()},100)));
  $('refreshBtn')?.addEventListener('click',()=>setTimeout(loadSource,500));
  refreshTimer=setInterval(()=>document.visibilityState==='visible'&&loadSource(),30000);

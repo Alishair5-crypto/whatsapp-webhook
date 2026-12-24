@@ -30,8 +30,7 @@ async function load(){
   orders=Array.isArray(payload.orders)?payload.orders:[];
   live={leads:Array.isArray(payload.leads)?payload.leads:[],conversations:Array.isArray(payload.conversations)?payload.conversations:[],products:[]};
   $('connectionText').textContent='Live · Database';
-  $('sheetStatus').textContent='Database';
-  $('sheetStatus').classList.add('success-text');
+  if($('sheetStatus')){$('sheetStatus').textContent='Database';$('sheetStatus').classList.add('success-text')}
   $('syncState').textContent='Database synced';
   const today=new Date();today.setHours(0,0,0,0);
   const todayOrders=orders.filter(o=>{const d=new Date(o.date);return !Number.isNaN(d.getTime())&&d>=today});
@@ -44,11 +43,11 @@ async function load(){
   renderOrders();renderChart();renderAnalytics();renderLiveModules();
  }catch(error){
   $('connectionText').textContent='Database unavailable';
-  $('sheetStatus').textContent='Unavailable';
-  $('sheetStatus').classList.remove('success-text');
+  if($('sheetStatus')){$('sheetStatus').textContent='Not connected';$('sheetStatus').classList.remove('success-text')}
   $('syncState').textContent='Retry required';
   console.error('[DASHBOARD LOAD]',error.message);
-  toast('Dashboard data is temporarily unavailable.');
+  window.zaraShowDashboardError?.();
  }
 }
+window.zaraLoadDashboardLegacy=load;
 document.addEventListener('DOMContentLoaded',()=>{loadTheme();document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>navigate(a.dataset.section)));document.querySelectorAll('[data-section-jump]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.sectionJump)));$('menuToggle').addEventListener('click',()=>$('sidebar').classList.toggle('open'));$('themeToggle')?.addEventListener('click',toggleDayNight);$('refreshBtn').addEventListener('click',()=>{load();toast('Refreshing live data…')});$('ordersRefresh').addEventListener('click',()=>{load();toast('Orders refreshed')});renderThemeControls();load()});
