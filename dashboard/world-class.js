@@ -57,6 +57,11 @@ function decorateMessages(){
  });
  const give=$('takeoverBtn');if(give&&/resume zara/i.test(give.textContent))give.textContent='Give back to Zara';
 }
+function applyBidi(){
+ document.querySelectorAll('.chat-bubble,.conversation-copy,.product-info,.funnel span,.needs-you-list p,.system-note').forEach(el=>{
+  if(/[\\u0600-\\u06FF]/.test(el.textContent||'')){el.setAttribute('dir','auto');el.style.fontFamily='"Noto Sans Arabic",Inter,system-ui,sans-serif'}
+ });
+}
 function installImages(){
  document.querySelectorAll('.product-media img').forEach(img=>{
   const box=img.closest('.product-media');if(!box||img.dataset.worldReady)return;img.dataset.worldReady='1';
@@ -121,7 +126,7 @@ async function loadSource(){
  }catch(e){const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity unavailable. <button type="button" id="retryDashboardData" class="ghost">Retry</button></div>';const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Funnel data unavailable.</div>';const retry=$('retryDashboardData');if(retry)retry.addEventListener('click',loadSource);}
 }
 function patchCatalog(){
- const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages();applyVerifiedMetrics()});
+ const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages();applyVerifiedMetrics();applyBidi()});
  observer.observe(document.body,{childList:true,subtree:true});
  installImages();stockBadges();labelTableCells();decorateMessages();
 }
@@ -137,7 +142,7 @@ function boot(){
  document.documentElement.style.setProperty('--accent-strong','#34D399');
  $('themeToggle')?.remove();
  document.querySelectorAll('.theme-controls').forEach(x=>x.remove());
- singleTitle();installNav();installAgentStatus();needsYou();patchCatalog();loadSource();
+ singleTitle();installNav();installAgentStatus();needsYou();patchCatalog();applyBidi();loadSource();
  document.querySelectorAll('[data-section="products"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{installImages();stockBadges()},100)));
  $('refreshBtn')?.addEventListener('click',()=>setTimeout(loadSource,500));
  refreshTimer=setInterval(()=>document.visibilityState==='visible'&&loadSource(),30000);
