@@ -149,3 +149,10 @@ td{color:#E2E8F0;white-space:normal}
  .catalog-grid{gap:8px}
  .product-info strong{font-size:14px}
 }
+
+.needs-you-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.needs-you-list p{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.025)}
+.needs-you-list b{font-size:12px;color:var(--text)}
+.needs-you-list span{font-size:10px;color:var(--warning)}
+.chart-caption{font-size:10px;color:var(--muted);padding:0 0 6px;align-self:flex-end}
+@media(max-width:700px){.needs-you-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
