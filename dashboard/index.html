@@ -7,8 +7,9 @@
   <meta name="description" content="Zara AI premium sales command center for WhatsApp sales, customers and analytics.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/dashboard/dashboard.css">
+  <link rel="stylesheet" href="/dashboard/world-class.css">
 </head>
 <body>
   <div class="app-shell">
@@ -31,16 +32,16 @@
     <main class="main">
       <header class="topbar">
         <div class="top-left"><button class="mobile-menu" id="menuToggle">☰</button><div><p class="eyebrow">SALES COMMAND CENTER</p><h1 id="pageTitle">Overview</h1></div></div>
-        <div class="top-actions"><div class="live-status"><span class="status-dot"></span><span id="connectionText">Live system</span></div><button class="icon-btn" id="themeToggle" title="Switch to day mode" aria-label="Switch dashboard theme">☀</button><button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh dashboard">↻</button><div class="profile">M<span>Owner</span></div></div>
+        <div class="top-actions"><div class="live-status"><span class="status-dot"></span><span id="connectionText">Live system</span></div><button class="icon-btn" id="refreshBtn" title="Refresh" aria-label="Refresh dashboard">↻</button><div class="profile">M<span>Owner</span></div></div>
       </header>
 
       <section class="page active" id="sec-dashboard">
-        <div class="hero-row"><div><div class="hero-kicker"><span class="pulse"></span> ZARA AI · AUTONOMOUS SALES</div><h2>Good evening. <span>Your sales desk is ready.</span></h2><p>One premium workspace for customers, conversations, orders and growth.</p></div><button class="primary" data-section-jump="chat">Open WhatsApp Inbox <b>→</b></button></div>
+        <div class="hero-row"><div><div class="hero-kicker"><span class="pulse"></span> ZARA AI · AUTONOMOUS SALES</div><p>One premium workspace for customers, conversations, orders and growth.</p></div><button class="primary" data-section-jump="chat">Open WhatsApp Inbox <b>→</b></button></div>
         <div class="metrics" id="metrics">
-          <article class="metric-card"><div class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><span>Orders</span><strong id="statOrders">—</strong><small id="statOrdersTrend">Live order activity</small></article>
-          <article class="metric-card"><div class="metric-icon gold">₨</div><span>Sales Value</span><strong id="statRevenue">—</strong><small>Confirmed order value</small></article>
-          <article class="metric-card"><div class="metric-icon purple"><svg viewBox="0 0 24 24"><path d="M12 4v16M16 7.5c0-1.5-1.7-2.5-4-2.5s-4 1-4 2.7c0 4.3 8 2.2 8 6.2 0 1.7-1.7 2.6-4 2.6s-4-1-4-2.7"/></svg></div><span>Avg. Order</span><strong id="statAov">—</strong><small>Average saved order</small></article>
-          <article class="metric-card status-card"><div class="metric-icon green"><span class="status-dot"></span></div><span>AI Status</span><strong class="success-text">ONLINE</strong><small>WhatsApp agent active</small></article>
+          <article class="metric-card"><div class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><span>Orders Today</span><strong id="statOrders">—</strong><small>Saved orders today</small></article>
+          <article class="metric-card"><div class="metric-icon gold">₨</div><span>Hot Leads</span><strong id="statHotLeads">—</strong><small>Qualified leads only</small></article>
+          <article class="metric-card"><div class="metric-icon purple"><svg viewBox="0 0 24 24"><path d="M12 4v16M16 7.5c0-1.5-1.7-2.5-4-2.5s-4 1-4 2.7c0 4.3 8 2.2 8 6.2 0 1.7-1.7 2.6-4 2.6s-4-1-4-2.7"/></svg></div><span>AI Chats Today</span><strong id="statAiChats">—</strong><small>Verified daily activity</small></article>
+          <article class="metric-card status-card"><div class="metric-icon green"><span class="status-dot"></span></div><span>Credits Left</span><strong id="statCredits">—</strong><small>Live account balance</small></article>
         </div>
         <div class="grid-main">
           <article class="panel large"><div class="panel-head"><div><p class="eyebrow">PERFORMANCE</p><h3>Sales activity</h3><p>Revenue movement from saved orders</p></div><select id="rangeSelect"><option>All available</option></select></div><div class="chart" id="orderChart"><div class="chart-empty">Waiting for live order activity…</div></div></article>
@@ -60,5 +61,6 @@
     </main>
   </div>
   <script src="/dashboard/dashboard.js"></script>
+  <script src="/dashboard/world-class.js"></script>
 </body>
 </html>
