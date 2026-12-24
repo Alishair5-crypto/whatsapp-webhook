@@ -77,6 +77,15 @@ function stockBadges(){
   });
  });
 }
+function applyVerifiedMetrics(data=snapshot){
+ if(!data)return;
+ const today=new Date();today.setHours(0,0,0,0);
+ const count=(Array.isArray(data.orders)?data.orders:[]).filter(o=>{const date=new Date(o.date);return !Number.isNaN(date.getTime())&&date>=today}).length;
+ if($('statOrders')&&$('statOrders').textContent!==String(count))$('statOrders').textContent=String(count);
+ if($('statHotLeads')&&$('statHotLeads').textContent!=='—')$('statHotLeads').textContent='—';
+ if($('statAiChats')&&$('statAiChats').textContent!=='—')$('statAiChats').textContent='—';
+ if($('statCredits')&&$('statCredits').textContent!=='—')$('statCredits').textContent='—';
+}
 function chartAndFunnel(data){
  const orders=Array.isArray(data.orders)?data.orders:[],leads=Array.isArray(data.leads)?data.leads:[],chats=Array.isArray(data.conversations)?data.conversations:[];
  const chart=$('orderChart');
@@ -100,7 +109,7 @@ async function loadSource(){
  try{
   const r=await fetch('/api/dashboard-live?scope=summary',{headers:{Accept:'application/json'}});
   const d=await r.json();if(!r.ok||!d.ok||!d.available)throw Error(d.error||'Live dashboard data unavailable');
-  snapshot=d;chartAndFunnel(d);
+  snapshot=d;chartAndFunnel(d);applyVerifiedMetrics(d);
   const today=new Date();today.setHours(0,0,0,0);
   const todayOrders=(Array.isArray(d.orders)?d.orders:[]).filter(o=>{const date=new Date(o.date);return !Number.isNaN(date.getTime())&&date>=today});
   if($('statOrders'))$('statOrders').textContent=String(todayOrders.length);
@@ -112,7 +121,7 @@ async function loadSource(){
  }catch(e){const c=$('orderChart');if(c)c.innerHTML='<div class="chart-empty">Sales activity unavailable. <button type="button" id="retryDashboardData" class="ghost">Retry</button></div>';const f=document.querySelector('#sec-dashboard .funnel');if(f)f.innerHTML='<div class="empty">Funnel data unavailable.</div>';const retry=$('retryDashboardData');if(retry)retry.addEventListener('click',loadSource);}
 }
 function patchCatalog(){
- const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages()});
+ const observer=new MutationObserver(()=>{installImages();stockBadges();labelTableCells();decorateMessages();applyVerifiedMetrics()});
  observer.observe(document.body,{childList:true,subtree:true});
  installImages();stockBadges();labelTableCells();decorateMessages();
 }
